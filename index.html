@@ -145,7 +145,7 @@ function bump(){
  }
  return false;
 }
-var tries=0,iv=setInterval(function(){tries++;if(bump()||tries>40)clearInterval(iv)},400);
+var tries=0;(function poll(){tries++;if(!bump()&&tries<40)setTimeout(poll,400)})();
 document.getElementById("go").addEventListener("click",function(){setTimeout(bump,300)});
 })();
 </script>
